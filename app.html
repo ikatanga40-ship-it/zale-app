@@ -2874,7 +2874,7 @@ window.scanFingerprintNow=function(){
     const origSet=localStorage.setItem.bind(localStorage);
     localStorage.setItem=function(k,v){
       origSet(k,v);
-      if(k==="zale_orders"){try{const arr=JSON.parse(v||"[]");if(!arr.length){sb.from("zale_orders").delete().neq("id","");}else{if(arr.at(0))syncUpOrder(arr.at(0));}}catch(e){}}
+      if(k==="zale_orders"){try{const arr=JSON.parse(v||"[]");if(!arr.length){sb.from("zale_orders").delete().neq("id","");}else{arr.slice(0,15).forEach(x=>syncUpOrder(x));}}catch(e){}}
       if(k==="zale_user"){try{const u=JSON.parse(v||"null");if(u&&u.email)sb.from("zale_profiles").upsert({email:u.email.toLowerCase(),data:u});}catch(e){}}
     };
     sb.channel("zale-live").on("postgres_changes",{event:"*",schema:"public",table:"zale_orders"},payload=>{
@@ -2896,6 +2896,7 @@ window.scanFingerprintNow=function(){
         origSet("zale_user",JSON.stringify(row.data));if(typeof user!=="undefined"&&user)Object.assign(user,row.data);if(typeof renderAll==="function")renderAll();
       }
     }).subscribe();
+    try{const initArr=JSON.parse(localStorage.getItem("zale_orders")||"[]");initArr.slice(0,15).forEach(x=>syncUpOrder(x));}catch(e){}
     sb.from("zale_orders").select("*").order("created_at",{ascending:false}).limit(60).then(({data})=>{
       if(data&&data.length){origSet("zale_orders",JSON.stringify(data));if(typeof orders!=="undefined"){orders.length=0;orders.push(...data);}if(typeof renderAll==="function")renderAll();}
     });
