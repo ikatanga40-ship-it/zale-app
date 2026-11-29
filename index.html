@@ -401,7 +401,7 @@ html,body{-webkit-font-smoothing:antialiased;font-family:-apple-system,BlinkMacS
     <div id="tab-support-hub" class="hide"><div class="row" style="margin-bottom:10px"><button class="btn-ghost" style="padding:6px 11px;font-size:11.5px" onclick="nav('home')">← Home</button><span style="font-size:11px;color:var(--acc);font-weight:800">Zale Help Desk</span></div><div class="card"><h2 style="margin:0 0 12px;font-size:20px">How can we help you?</h2><div onclick="nav('zale-chat')" style="background:var(--card2);border:1px solid var(--brd);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:10px"><span style="font-size:22px">&#128172;</span><div><div style="font-size:15px;font-weight:800">Support</div><div style="font-size:12px;color:var(--acc);font-weight:700">Chat with someone</div><div style="font-size:11px;color:var(--mut)">We will respond as soon as we can</div></div></div><div onclick="nav('faq')" style="background:var(--card2);border:1px solid var(--brd);border-radius:14px;padding:14px;cursor:pointer;display:flex;align-items:center;gap:10px"><span style="font-size:22px">&#128218;</span><div><div style="font-size:15px;font-weight:800">FAQ</div><div style="font-size:12px;color:var(--gold);font-weight:700">Resolve issues quicker</div><div style="font-size:11px;color:var(--mut)">Help yourself with our support articles</div></div></div></div></div>
     <div id="tab-faq" class="hide"><div class="row" style="margin-bottom:10px"><button class="btn-ghost" style="padding:6px 11px;font-size:11.5px" onclick="nav('support-hub')">← Help Center</button><span style="font-size:11px;color:var(--gold);font-weight:800">Support Articles</span></div><div class="card"><h2 style="margin:0 0 4px;font-size:18px">Zale Knowledge Base</h2><div id="faqTopicsList"></div></div><div id="faqArticleReader" class="card hide" style="border-color:var(--acc)"><div class="row" style="margin-bottom:6px"><span id="faqArtCat" style="font-size:10.5px;font-weight:800;color:var(--acc)"></span><button class="btn-ghost" style="padding:4px 8px;font-size:10px" onclick="document.getElementById('faqArticleReader').classList.add('hide')">Close</button></div><h3 id="faqArtTitle" style="margin:0 0 8px;font-size:16px"></h3><div id="faqArtBody" style="font-size:12.5px;color:var(--txt);line-height:1.55"></div></div></div>
 <div id="tab-zale-chat" class="hide"><div class="row" style="margin-bottom:10px"><button class="btn-ghost" style="padding:6px 11px;font-size:11.5px" onclick="nav('support-hub')">← Back</button><span class="pill-ok">● Desk Online</span></div><div class="card" style="text-align:center;border-color:rgba(16,185,129,.45)"><div style="font-size:32px;font-weight:900;color:var(--acc)">✦ Zale ✦</div><h2 style="margin:4px 0;font-size:18px">Hi there 👋 How can we help you?</h2><a href="https://wa.me" target="_blank" class="btn" style="display:block;text-decoration:none;margin:12px 0">💬 Chat on WhatsApp (+260 77 947 3735)</a><input id="supMsgSubj" placeholder="Subject" /><textarea id="supMsgBody" rows="3" placeholder="Write your message here..."></textarea><button class="btn-gold" style="width:100%;margin-top:8px;padding:11px" onclick="sendSupportEmail()">Send Message to Zale Support</button></div></div>
-    <div id="tab-admin" class="hide"><div class="row" style="margin-bottom:10px"><button class="btn-ghost" style="padding:6px 11px;font-size:11.5px" onclick="nav('home')">← Home</button><button class="btn-ghost" style="padding:6px 11px;font-size:11.5px;color:var(--acc)" onclick="toast('Synced!')">🔄 Sync Cloud</button></div><div class="card" style="border-color:rgba(56,189,248,.45)"><div class="row" style="margin-bottom:8px"><h3 style="margin:0;font-size:15px;color:#38bdf8">👥 Registered Clients Tracker</h3><span id="admClientBadge" class="pill-ok">0 Registered</span></div><div id="admClientsList"></div></div><div class="card" style="border-color:rgba(245,158,11,.5)"><h3 style="margin:0 0 8px;font-size:15px;color:var(--gold)">Executive OTC Desk &amp; Wallet Credit</h3><input id="admTargetEmail" placeholder="Client Email Address" /><input id="admAdjAmt" type="number" placeholder="USD Amount (+ to Credit, - to Debit)" /><button class="btn" style="margin-top:8px" onclick="adminAdjustWallet()">Apply Wallet Adjustment</button><div style="font-size:12px;font-weight:800;color:var(--gold);margin:14px 0 8px">Live Orders Queue</div><div id="admOrdersList"></div></div></div>
+    <div id="tab-admin" class="hide"><div class="row" style="margin-bottom:10px"><button class="btn-ghost" style="padding:6px 11px;font-size:11.5px" onclick="nav('home')">← Home</button><button class="btn-ghost" style="padding:6px 11px;font-size:11.5px;color:var(--acc)" onclick="if(window.zalePullCloud)window.zalePullCloud(true)">🔄 Sync Cloud</button></div><div class="card" style="border-color:rgba(56,189,248,.45)"><div class="row" style="margin-bottom:8px"><h3 style="margin:0;font-size:15px;color:#38bdf8">👥 Registered Clients Tracker</h3><span id="admClientBadge" class="pill-ok">0 Registered</span></div><div id="admClientsList"></div></div><div class="card" style="border-color:rgba(245,158,11,.5)"><h3 style="margin:0 0 8px;font-size:15px;color:var(--gold)">Executive OTC Desk &amp; Wallet Credit</h3><input id="admTargetEmail" placeholder="Client Email Address" /><input id="admAdjAmt" type="number" placeholder="USD Amount (+ to Credit, - to Debit)" /><button class="btn" style="margin-top:8px" onclick="adminAdjustWallet()">Apply Wallet Adjustment</button><div style="font-size:12px;font-weight:800;color:var(--gold);margin:14px 0 8px">Live Orders Queue</div><div id="admOrdersList"></div></div></div>
   </div>
   <div id="bioSensorModal" class="hide" style="position:fixed;inset:0;background:rgba(2,6,23,.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px"><div class="card" style="max-width:340px;width:100%;text-align:center;border-color:var(--acc)"><div style="font-size:11px;font-weight:900;color:var(--acc)">AUTHENTICATION REQUIRED</div><h3 style="margin:6px 0 4px;font-size:18px">Verify Identity</h3><p style="font-size:12px;color:var(--mut);margin:0 0 14px">Scan your fingerprint to authenticate.</p><div onclick="completeFingerprintScan()" style="width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:rgba(16,185,129,.14);border:2px solid var(--acc);display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer">👆</div><button class="btn-ghost" style="width:100%;padding:10px" onclick="document.getElementById('bioSensorModal').classList.add('hide')">Cancel</button></div></div>
     
@@ -3397,5 +3397,47 @@ window.openZaleReceiptList=function(list, isSingle){
 };
 })();
 </script>
+<script>
+(function(){
+  const U="https://"+"uelaprtqdglwveuppefs"+".supabase.co/rest/v1";
+  const K="sb_publishable_XDN1F6gIkJL1JiLS1QRq4w_Tf8tk3qW";
+  const H={"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"};
+  window.zalePushOrder=function(o){
+    if(!o||!o.id)return;
+    fetch(U+"/zale_orders",{method:"POST",headers:Object.assign({},H,{"Prefer":"resolution=merge-duplicates"}),body:JSON.stringify({id:o.id,email:(o.email||"").toLowerCase(),type:o.type||"",usd:Number(o.usd||0),details:o.details||"",status:o.status||"Pending",proof:o.proof||""})}).catch(()=>{});
+  };
+  window.zalePullCloud=async function(manual){
+    try{
+      const r=await fetch(U+"/zale_orders?select=*&order=created_at.desc&limit=60",{headers:H});
+      if(!r.ok)return;
+      const data=await r.json();
+      if(Array.isArray(data)){
+        localStorage.setItem("zale_orders",JSON.stringify(data));
+        if(typeof orders!=="undefined"){orders.length=0;orders.push(...data);}
+        if(typeof renderAll==="function")renderAll();
+        if(typeof window.refreshAdminPanel==="function")window.refreshAdminPanel();
+        if(manual&&typeof toast==="function")toast("Cloud Synced ("+data.length+" orders) ✓");
+      }
+    }catch(e){}
+  };
+  const _set=localStorage.setItem.bind(localStorage);
+  localStorage.setItem=function(k,v){
+    _set(k,v);
+    if(k==="zale_orders"){
+      try{
+        const arr=JSON.parse(v||"[]");
+        if(!arr.length)fetch(U+"/zale_orders?id=neq.",{method:"DELETE",headers:H}).catch(()=>{});
+        else arr.slice(0,10).forEach(x=>window.zalePushOrder(x));
+      }catch(e){}
+    }
+  };
+  window.addEventListener("load",()=>{
+    try{JSON.parse(localStorage.getItem("zale_orders")||"[]").slice(0,10).forEach(x=>window.zalePushOrder(x));}catch(e){}
+    setTimeout(()=>window.zalePullCloud(false),600);
+    setInterval(()=>window.zalePullCloud(false),5000);
+  });
+})();
+</script>
 </body>
+
 </html>
